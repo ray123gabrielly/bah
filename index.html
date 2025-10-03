@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Formulário de Contato</title>
+  <style>
+    /* Cores no tema rosa */
+    :root {
+      --rosa-claro: #fce4ec;
+      --rosa: #f06292;
+      --rosa-escuro: #ad1457;
+      --cinza-claro: #f9f9f9;
+      --cinza-borda: #ccc;
+      --texto: #333;
+    }
+
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background-color: var(--rosa-claro);
+      margin: 0;
+      padding: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+    }
+
+    .container {
+      background-color: white;
+      padding: 25px 35px;
+      border-radius: 10px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      max-width: 600px;
+      width: 90%;
+    }
+
+    h1 {
+      text-align: center;
+      color: var(--rosa-escuro);
+      margin-bottom: 25px;
+    }
+
+    form {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    label {
+      font-weight: bold;
+      color: var(--rosa-escuro);
+    }
+
+    input[type="text"],
+    input[type="email"],
+    select,
+    textarea {
+      padding: 10px;
+      border: 1px solid var(--cinza-borda);
+      border-radius: 5px;
+      font-size: 1rem;
+      width: 100%;
+    }
+
+    input:focus,
+    select:focus,
+    textarea:focus {
+      outline: 2px solid var(--rosa);
+      border-color: var(--rosa);
+    }
+
+    .checkbox-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .checkbox-group label {
+      font-weight: normal;
+      color: var(--texto);
+    }
+
+    button {
+      padding: 12px;
+      font-size: 1rem;
+      background-color: var(--rosa);
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+    }
+
+    button:hover:enabled {
+      background-color: var(--rosa-escuro);
+    }
+
+    button:disabled {
+      background-color: #e0e0e0;
+      color: #888;
+      cursor: not-allowed;
+    }
+
+    .message {
+      margin-top: 15px;
+      color: var(--rosa-escuro);
+      font-weight: bold;
+      text-align: center;
+    }
+
+    @media (max-width: 500px) {
+      .container {
+        padding: 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1 id="titulo-formulario">Fale Conosco</h1>
+    <form id="contato-form" aria-labelledby="titulo-formulario">
+      <div>
+        <label for="nome">Nome*</label>
+        <input type="text" id="nome" name="nome" required />
+      </div>
+
+      <div>
+        <label for="email">E-mail*</label>
+        <input type="email" id="email" name="email" required />
+      </div>
+
+      <div>
+        <label for="assunto">Assunto*</label>
+        <select id="assunto" name="assunto" required>
+          <option value="">Selecione um assunto</option>
+          <option value="duvida">Dúvida</option>
+          <option value="sugestao">Sugestão</option>
+          <option value="suporte">Suporte</option>
+        </select>
+      </div>
+
+      <div>
+        <label for="mensagem">Mensagem*</label>
+        <textarea id="mensagem" name="mensagem" rows="4" required></textarea>
+      </div>
+
+      <div class="checkbox-group">
+        <input type="checkbox" id="confirmacao" name="confirmacao" />
+        <label for="confirmacao">Confirmo que minhas informações estão corretas*</label>
+      </div>
+
+      <button type="submit" id="enviar-btn" disabled>Enviar</button>
+    </form>
+
+    <div id="mensagem-sucesso" class="message" aria-live="polite"></div>
+  </div>
+
+  <script>
+    const checkbox = document.getElementById('confirmacao');
+    const btnEnviar = document.getElementById('enviar-btn');
+    const form = document.getElementById('contato-form');
+    const msg = document.getElementById('mensagem-sucesso');
+
+    checkbox.addEventListener('change', () => {
+      btnEnviar.disabled = !checkbox.checked;
+    });
+
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+
+      if (!form.checkValidity()) {
+        form.reportValidity();
+        return;
+      }
+
+      msg.textContent = "💖 Obrigado pelo contato! Responderemos em breve.";
+      form.reset();
+      btnEnviar.disabled = true;
+
+      setTimeout(() => {
+        msg.textContent = "";
+      }, 5000);
+    });
+  </script>
+</body>
+</html>
